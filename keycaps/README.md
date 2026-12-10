@@ -8,7 +8,7 @@ and the first build. Copy `UserConfiguration.example.json` to your ignored local
 
 **Start with the prototype test plate, not a full keyboard.** Printed caps have
 been fitted to the keyboard pictured in the repository README, but socket fit,
-switch travel, PETG bonding, and illumination still need checking for your own
+switch travel, material bonding, and illumination still need checking for your own
 printer and hardware. The three 2.25U mounts use hardware-confirmed offsets;
 ordinary centered mounts still need fit tests.
 
@@ -43,8 +43,8 @@ The four roles use fixed, half-width corners: **Base upper-left, Shift upper-rig
 - A 1.2 mm structural black roof, locally thinned by open light pockets behind the legends.
 - White or translucent glyphs occupy only the first **0.3 mm** by default. Where a glyph overlaps a switch or stabilizer stem, the stem stays solid against the back of the inlay; that portion of the legend may glow less.
 - A **0.1 mm backing layer** of legend filament covers the floor of the light pocket outside the stem. Use white filament to diffuse light that might otherwise shine directly through fine gaps around the lettering.
-- Enclosed black counters in `B`, `Ø`, etc. bond to the translucent PETG around them. They can be separate volumes within the black material mesh; that is intentional, not an instruction to split them into separately printed objects.
-- Recessed homing grooves on **U / H** (physical F / J positions), cut into black PETG with no additional material changes. Grooves are centered on the typing face, in the clear band between the four legend areas.
+- Enclosed black counters in `B`, `Ø`, etc. bond to the white/translucent filament around them. They can be separate volumes within the black material mesh; that is intentional, not an instruction to split them into separately printed objects.
+- Recessed homing grooves on **U / H** (physical F / J positions), cut into the black body with no additional material changes. Grooves are centered on the typing face, in the clear band between the four legend areas.
 
 The export is already **face-down**, with the face on Z=0 and the sockets upward. Text appears mirrored when viewed from above the bed. **Do not mirror it again.** The readable SVG is a typing-face proof; `test_map.svg` instead shows the actual print-side orientation.
 
@@ -69,7 +69,7 @@ python3 keycaps/export.py --scene homing
 - [`generated/meshes/homing.3mf`](generated/meshes/homing.3mf): just the two marked caps, with aligned black/legend parts.
 - [`generated/homing_map.svg`](generated/homing_map.svg): readable typing-face diagram. Gray outlines indicate recesses, **not a third filament**.
 
-The geometry is already face-down; do not mirror it again. Use the same PETG
+The geometry is already face-down; do not mirror it again. Use the same material
 profile as the other samples and inspect the 1.6 mm bridge across each
 groove in the slicer and on the print. Supports should not be needed for that
 span. Try the caps gently on
@@ -94,19 +94,31 @@ generator and CAD model agree on the flat face edge; legacy models still use
 
 ## First Bambu P2S / AMS print
 
-Suggested starting settings, **not a validated slicer profile**:
+The photographed examples use **black matte PLA bodies and white matte PLA
+legends**. The following are starting settings, **not a universal validated
+slicer profile**:
 
 | Setting | Starting point |
 |---|---|
-| Nozzle | 0.4 mm. Bambu rates PETG Translucent **not compatible** with the 0.2 mm stainless nozzle; PETG Matte and PETG HF (e.g. white legends) are compatible |
+| Nozzle | Use a nozzle compatible with your chosen PLA; a 0.2 mm nozzle helps resolve fine legends |
 | Layer height | 0.10 mm, including the first layer |
-| Materials | Compatible black matte PETG body + white PETG HF or translucent PETG legends |
+| Materials | Black matte PLA body + white matte PLA legends, as in the photos |
 | Supports / raft | Off; inspect the socket roof and toolpaths before printing |
 | Print sequence | By layer, not by object |
-| Material assignment | Body → black; legends → translucent |
+| Material assignment | Body → black; legends → white or translucent |
+| Filament order | White/translucent legends first, then black body; verify the first layer in the sliced preview |
 | Flushing into the object | Off for this test; black contamination can darken the letters |
 
-Use the printer's suitable PETG profile for your nozzle for temperatures, speeds, flow, cooling, and purging. Dry both filaments. Single letters and icons target 4.5 mm; multi-character text targets 2.6 mm. Legends still shrink if necessary to fit. PETG can bond too strongly to some smooth plates; use the plate manufacturer's recommended release layer. Plate texture becomes the typing-face texture.
+Use the printer's suitable PLA profile for your nozzle for temperatures, speeds,
+flow, cooling, and purging. Single letters and icons target 4.5 mm; multi-character
+text targets 2.6 mm. Legends still shrink if necessary to fit. Plate texture becomes
+the typing-face texture.
+
+PETG is an alternative, not the material used in the photographed examples. If
+using PETG, select compatible body/legend filaments and PETG profiles, dry both
+filaments, and follow the plate manufacturer's release-layer guidance. Bambu
+rates PETG Translucent **not compatible** with the 0.2 mm stainless nozzle; check
+the current material/nozzle guidance before choosing it.
 
 At **0.10 mm per layer**, the 0.3 mm face inlay takes three layers, followed by one 0.1 mm backing layer. Check both in the slicer preview.
 
@@ -212,6 +224,12 @@ with your printer, nozzle, plate, and filament profiles: **black #1**
 and **white #2** (extra filaments are allowed). Set **Other layer filament sequence** in the template if
 you want a custom order after layer 1. Add `CONFIG_BAMBU_TEMPLATE=bambu-template.3mf`
 to each `tup.config` you want to enable, then run Tup as usual.
+
+**White/transparent legends must print before black on the first layer.** For
+portable 3MF or STL imports, set this order manually in the slicer. The Bambu
+exporter sets it explicitly for layer 1; later layers follow the template's order
+or Auto. If you customize later shared layers, use legend-first ordering there
+as well. Always confirm the actual sliced toolpaths.
 
 Open `test-bambu.3mf` (or `plate-resolved-bambu.3mf`) **as a project**.
 Tup uses the latest keycap geometry, assigns the two parts, and sets white #2

@@ -134,6 +134,18 @@ track the new configuration if your build-directory ignore rule excludes it.
 
 ![Printed cap undersides on the build plate, showing MX sockets and light pockets](docs/images/keycap-undersides.jpg)
 
+**The photographed examples were printed in matte PLA: black for the bodies and
+white for the legends.** White PLA can still transmit backlight; transparent
+filament is not required to reproduce these examples.
+
+**Print the white/transparent legend filament first, before the black body,
+especially on the first layer.** Check the sliced toolpath preview rather than
+assuming the import preserves this order. Portable 3MFs and STLs contain geometry,
+not a filament sequence; set the order in your slicer. The generated Bambu project
+explicitly sets legend filament #2 before black #1 on layer 1. Later layers use
+the template's sequence or Auto; if you customize their order, put legends first
+there too.
+
 - Models are already **typing-face down**, with sockets upwards. Do not mirror
   them again; the readable SVG is a view from the finished typing side.
 - Use black filament for bodies and white/translucent filament for legends.
