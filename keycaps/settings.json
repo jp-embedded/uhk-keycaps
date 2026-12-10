@@ -1,0 +1,58 @@
+{
+  "keymap": "DVO",
+  "layers": ["base", "mod", "fn"],
+  "host_layout": "us-altgr-intl",
+  "font": "SauceCodePro Nerd Font Propo:style=Bold",
+  "secondary_fallback_font": "DejaVu Sans:style=Bold",
+  "fallback_font": null,
+  "fallback_font_file": "fonts/NotoSansSymbols-Regular.ttf",
+  "font_file": null,
+  "o_slash_font_file": null,
+  "uppercase_letters": true,
+  "hide_repeated_legends": true,
+  "homing_keys": ["L17", "R16"],
+  "homing_groove_position": "center",
+  "geometry": {
+    "pitch": 19.05,
+    "height": 8.0,
+    "top_width_1u": 16.8,
+    "bottom_width_1u": 18.1,
+    "corner_radius": 1.4,
+    "face_chamfer": 1.0,
+    "wall": 1.1,
+    "roof": 1.2,
+    "legend_depth": 0.3,
+    "legend_backing": 0.1,
+    "light_pocket_margin": 0.35,
+    "homing_groove_length": 6.0,
+    "homing_groove_width": 1.6,
+    "homing_groove_depth": 0.6,
+    "homing_groove_front_inset": 1.6,
+    "stem_outer_diameter": 5.6,
+    "stem_socket_span": 4.05,
+    "stem_socket_bar": 1.25,
+    "stem_socket_depth": 4.0,
+    "stem_leadin": 0.2,
+    "rib_width": 0.8,
+    "rib_height": 1.4
+  },
+  "legend_style": {
+    "edge_margin": 1.4,
+    "column_gap": 1.0,
+    "primary_height": 4.5,
+    "secondary_height": 4.5,
+    "symbol_height": 4.5,
+    "multi_character_height": 2.6,
+    "minimum_height": 2.55,
+    "slots": {
+      "base": "upper-left",
+      "shift": "upper-right",
+      "mod": "lower-left",
+      "fn": "lower-right"
+    }
+  },
+  "plate": {"width": 230, "gap": 3.0},
+  "test": {
+    "font_weight_samples": {"SemiBold": "SB", "Bold": "Bd", "Black": "Bk"}
+  }
+}

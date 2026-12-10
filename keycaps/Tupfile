@@ -1,0 +1,26 @@
+# Built only in variant directories (../build-*/tup.config); see README.
+# Venv contents are opaque to Tup; the stamp tracks successful installation.
+OUT = $(TUP_VARIANT_OUTPUTDIR)
+# Tup 0.7.11 runs commands in the variant; newer Tup exposes its output path.
+ifeq ($(OUT),)
+OUT = .
+endif
+PY = "`cat $(OUT)/.venv-ready`/bin/python" -B
+SCENE = @(SCENE)
+ifeq (@(SKIP_UNRESOLVED),y)
+STEM = $(SCENE)-resolved
+FLAGS = --scene $(SCENE) --skip-unresolved
+else
+STEM = $(SCENE)
+FLAGS = --scene $(SCENE)
+endif
+
+: bootstrap_venv.py requirements.txt |> ^ Prepare keycap Python environment^ python3 -B %1f %o |> .venv-ready ^^.*/\.venvs(/.*)?$
+: generate.py fn_icons.py settings.json uhk60_layout.json legend_overrides.json us-altgr-intl.json fonts/*.ttf ../UserConfiguration.json | .venv-ready |> ^ Generate UHK keycap legends^ $(PY) generate.py --output $(OUT) |> keymap.scad layout.svg test_map.svg homing_map.svg index.html manifest.json ^^.*/\.venvs(/.*)?$
+: keymap.scad keycaps.scad export.py | .venv-ready |> ^ STL %o^ $(PY) export.py --model $(OUT)/keymap.scad $(FLAGS) --part body --stl %o |> $(STEM)-body.stl ^^.*/\.venvs(/.*)?$
+: keymap.scad keycaps.scad export.py | .venv-ready |> ^ STL %o^ $(PY) export.py --model $(OUT)/keymap.scad $(FLAGS) --part legends --stl %o |> $(STEM)-legends.stl ^^.*/\.venvs(/.*)?$
+: $(STEM)-body.stl $(STEM)-legends.stl | export.py .venv-ready |> ^ 3MF %o^ $(PY) export.py --package %f %o |> $(STEM).3mf ^^.*/\.venvs(/.*)?$
+
+ifneq (@(BAMBU_TEMPLATE),)
+: $(STEM).3mf @(BAMBU_TEMPLATE) | bambu_project.py export.py |> ^ Bambu project %o^ python3 -B bambu_project.py "%1f" "%2f" "%o" |> $(STEM)-bambu.3mf
+endif

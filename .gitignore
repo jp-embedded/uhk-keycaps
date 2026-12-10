@@ -1,0 +1,26 @@
+# Personal exports: publish the reviewed example, not future local edits.
+/UserConfiguration.json
+
+# Tup databases and generated variant outputs; keep variant definitions.
+/.tup/
+/build-*/
+!/build-test/
+/build-test/*
+!/build-test/tup.config
+!/build-plate/
+/build-plate/*
+!/build-plate/tup.config
+!/build-homing/
+/build-homing/*
+!/build-homing/tup.config
+
+# Python environments and caches.
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.venv/
+.venvs/
+
+# Direct (non-Tup) exports.
+/keycaps/generated/
+/keycaps/build/

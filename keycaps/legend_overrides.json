@@ -1,0 +1,24 @@
+{
+  "_help": "Stable physical IDs: L00..L30 (no L20 on ANSI), R00..R32. Per key, base/shift/mod/fn can be a string (use \\n for two lines), null to hide, or {\"text\": \"...\", \"slot\": \"upper-right\"}. Shift is derived from the Base action, not an extra UHK layer. Printed text follows uppercase_letters and duplicates are hidden. Overrides survive regeneration. Example: \"L13\": {\"base\": \"Esc\", \"mod\": \"Ctrl\"}.",
+  "keys": {
+    "L13": {
+      "base": "Esc",
+      "mod": "Ctrl"
+    },
+    "L23": {
+      "fn": null
+    },
+    "L24": {
+      "fn": null
+    },
+    "R28": {
+      "base": null,
+      "shift": null,
+      "mod": null,
+      "fn": null
+    },
+    "R30": {
+      "base": "⌥"
+    }
+  }
+}
