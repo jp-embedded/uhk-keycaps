@@ -20,7 +20,8 @@ endif
 : keymap.scad keycaps.scad export.py | .venv-ready |> ^ STL %o^ $(PY) export.py --model $(OUT)/keymap.scad $(FLAGS) --part body --stl %o |> $(STEM)-body.stl ^^.*/\.venvs(/.*)?$
 : keymap.scad keycaps.scad export.py | .venv-ready |> ^ STL %o^ $(PY) export.py --model $(OUT)/keymap.scad $(FLAGS) --part legends --stl %o |> $(STEM)-legends.stl ^^.*/\.venvs(/.*)?$
 ifeq ($(SCENE),plate)
-: $(STEM)-body.stl $(STEM)-legends.stl | export.py .venv-ready $(OUT)/manifest.json |> ^ 3MF %o^ $(PY) export.py --package %f %o --manifest $(OUT)/manifest.json |> $(STEM).3mf ^^.*/\.venvs(/.*)?$
+# Inputs are variant-relative; only shell commands use the output-directory path.
+: $(STEM)-body.stl $(STEM)-legends.stl | export.py .venv-ready manifest.json |> ^ 3MF %o^ $(PY) export.py --package %f %o --manifest $(OUT)/manifest.json |> $(STEM).3mf ^^.*/\.venvs(/.*)?$
 else
 : $(STEM)-body.stl $(STEM)-legends.stl | export.py .venv-ready |> ^ 3MF %o^ $(PY) export.py --package %f %o |> $(STEM).3mf ^^.*/\.venvs(/.*)?$
 endif
