@@ -16,6 +16,9 @@ The included example uses **Dvorak**, with four fixed legend corners:
 └─────────────────┘
 ```
 
+See [the example layout](#the-example-layout) for the reasoning behind its
+programming, nvim, navigation, and Danish-character choices.
+
 - Uppercase legends, duplicate suppression, Danish Å/Ø/Æ, and vector Fn icons.
 - Shift punctuation is derived from Base using the bundled **English
   international / AltGr dead keys** host layout. No keyboard bindings are changed.
@@ -197,13 +200,151 @@ always be interpreted as a printable legend; supply explicit overrides when
 needed. Host layout and keyboard layout are distinct: changing your bindings
 does not automatically change the XKB character snapshot.
 
-The example's compact Mod navigation cluster follows Vim's Down/Up order:
+## The example layout
+
+The example is a personal layout developed through trial and error for a Danish
+programmer who uses **nvim** and writes mostly **English**. It is an English-first
+programming layout with convenient Danish support, not a Danish layout adapted
+for programming. It is provided as a worked example, not a claim that everyone
+should adopt the same bindings.
+
+The guiding idea is: **keep standard Dvorak for language, prioritize symbols for
+programming, and use one momentary Mod layer for everyday alternate actions.**
+
+### Standard Dvorak letters, familiar editor commands
+
+The A–Z positions are standard US Dvorak. Most punctuation also keeps its usual
+US-Dvorak position: `[]`, Shift for `{}`, `/ ?`, `= +`, `\ |`, and `; :`.
+This is a US-Dvorak-based customization, not the specific layout named
+"Programmer Dvorak."
+
+In nvim, command letters retain their normal meanings: `d` deletes, `c` changes,
+`y` yanks, `p` puts, and `j`/`k` move down/up. The goal is to learn the Dvorak
+positions rather than remap the editor to reproduce QWERTY's physical HJKL row.
+That keeps standard editor documentation and bindings useful. Key names in the
+tables below follow the uppercase printed legends; the ordinary nvim commands
+are lowercase unless Shift is held.
+
+Dvorak was designed to concentrate frequent English letters on the home row and
+encourage hand alternation, with vowels on the left and common consonants on the
+right. That can reduce row-to-row movement for English text. It is not a promise
+of greater typing speed, freedom from strain, or suitability for every user and
+language. The split keyboard, thumb keys, and utility layer are separate design
+choices; their benefits should not all be attributed to Dvorak itself.
+
+### Symbols first; numbers under the right hand
+
+The main departure from standard Dvorak is the number row: **`! @ # $ % ^ & * ( )`
+are available without holding Shift**. These symbols matter both in source code
+and in nvim: `$` goes to the end of a line, `^` to its first nonblank character,
+`%` finds a matching delimiter, `*`/`#` search for the word under the cursor, and
+`@` executes a macro.
+
+This is not simply a reversed number-row Shift state. The firmware already adds
+Shift to those Base actions, so physical Shift does not turn them into digits.
+Numbers instead occupy a compact calculator-style cluster on Mod:
+
+| Dvorak keys | Mod output |
+|---|---|
+| G C R | 7 8 9 |
+| H T N | 4 5 6 |
+| M W V | 1 2 3 |
+| B | 0 |
+
+The left thumb holds Mod while the right hand enters numbers, without reaching
+along the top row. These digits use **ordinary number-key codes**, not keypad
+digit codes, so they do not depend on Num Lock. Some operator keys use keypad
+codes. The trade-off is that digits—including nvim counts and the `0` motion—need
+Mod; release Mod before continuing with ordinary command letters.
+
+### One everyday Mod layer, grouped by task
+
+Rather than maintaining separate number, navigation, and language layers, the
+layout places those functions on one **held, momentary Mod layer**. There is one
+place to look for an everyday alternate action, and releasing Mod returns to
+ordinary typing without leaving a toggled mode active.
+
+Consolidating these actions also **freed two former function/layer keys**, now
+used as dedicated **Left/Right arrows on Base**. This gains useful everyday keys
+without enlarging the keyboard or adding another layer. These are former layer
+controls, not F1–F12; the function-key row remains available on Mod.
+
+The left-hand navigation cluster follows two rules: Home/End follows left/right,
+while page movement follows Vim's Down/Up order:
 
 | Keys, left to right | Mod actions |
 |---|---|
 | P / Y | Home / End |
 | U / I | Page Down / Page Up |
 | J / K | Down / Up |
+
+These are real navigation-key actions, so the associations also work outside
+nvim and in text-entry contexts where `j` and `k` would insert letters. P/Y keeps
+Home/End near the other navigation keys and avoids the less comfortable chord of
+holding the thumb Mod key while reaching the dedicated Left arrow. The dedicated
+Left/Right keys occupy the two freed function/layer-key positions and need no
+layer chord for ordinary horizontal movement.
+
+**F1–F12 also live on Mod**, along the top row. Fn is reserved mainly for occasional
+media and system controls: volume, playback, brightness, locks, and similar
+functions. Ordinary Shift/Ctrl/Alt/Super modifiers are not extra utility layers
+to choose between for each task. This prioritizes fewer decisions and stable
+muscle memory over putting every function on its own theoretically ideal layer.
+
+The export also retains an **experimental Super modifier layer**. It is not part
+of the intended everyday workflow, and its older navigation mappings have not
+yet been brought into line with the Mod cluster.
+
+### Esc and Ctrl belong near the typing position
+
+Esc is one of the most frequently used keys in nvim, not an occasional system
+control. The large key immediately left of A therefore **taps Esc and acts as
+Ctrl when held**, avoiding the reach to a conventional upper-left Esc key.
+
+There is historical precedent for accessible controls near the typing area:
+many older keyboards put Ctrl beside A. The ADM-3A associated with vi's development
+placed Esc near today's Tab position—not exactly this home-row position. The
+point is practical accessibility, rather than reproducing a historical keyboard
+exactly: frequently used Esc and Ctrl should not require leaving the main typing
+area. Tap/hold behavior is a personal trade-off and may need adjustment to match
+another user's typing habits.
+
+### Why US-derived Dvorak rather than Danish Dvorak?
+
+Nationality does not necessarily describe the workload. Most typing here is code,
+commands, English identifiers, and English prose, so the familiar US punctuation
+arrangement takes priority. Common Danish/Nordic Dvorak variants move punctuation
+and spread programming symbols across AltGr levels; some letter-key positions
+carry both a brace and a bracket on different levels, alongside number-row
+alternatives. Preserving US punctuation avoids having to learn that additional
+symbol arrangement for frequent programming tasks.
+
+The common Linux XKB Danish-Dvorak variant largely retains the English Dvorak
+A–Z arrangement; it is not a wholesale re-optimization of letter positions for
+Danish text. It also places Ø on the extra ISO key, which this **ANSI** UHK does
+not have. Here, occasional Danish letters have memorable left-home-row positions:
+
+| Held combination | Character |
+|---|---|
+| Mod+A | å |
+| Mod+O | ø |
+| Mod+E | æ |
+
+The correspondence with Dvorak's **A/O/E vowels** is a useful coincidence: Danish
+support fits naturally without displacing Base punctuation or requiring a
+separate Danish layer. Someone writing predominantly Danish prose could
+reasonably prefer dedicated Danish-letter keys instead.
+
+The host layout is specifically **English international with AltGr dead keys**.
+It keeps ordinary quotes, backticks, and related programming symbols from acting
+as dead keys, while retaining accented-character access through AltGr. The Danish
+Mod bindings synthesize the necessary AltGr combinations internally; the user
+does not have to hold a separate AltGr key or think in another character layer.
+
+**Dvorak is implemented by the UHK configuration.** Keep the host on the expected
+US-international/AltGr-dead-key mapping; selecting a host Dvorak layout on top
+would remap the keys again. Other operating-system layouts may need different
+bindings, especially for Danish characters.
 
 ## Tests and direct Python workflow
 
