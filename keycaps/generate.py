@@ -974,6 +974,7 @@ def build(config, settings, layout, overrides, lettering, host):
                 "switch_offset_mm": offset,
                 "stabilizer_offsets_mm": stabs,
                 "plate_center_mm": cap[4:6],
+                "plate_bounds_mm": [x, y, x + width, y + g["bottom_width_1u"]],
             }
         )
         x += width + settings["plate"]["gap"]

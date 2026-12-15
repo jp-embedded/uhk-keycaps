@@ -842,6 +842,20 @@ class ExampleConfigurationTests(GeometryDataTests):
             cls.config, cls.settings, cls.layout, {"keys": {}}, cls.lettering, cls.host
         )
 
+    def test_navigation_cluster_follows_vim_direction_order(self):
+        reports = {key["id"]: key for key in self.result[2]}
+        for key_id, base, mod in (
+            ("L11", "P", "↖"),
+            ("L12", "Y", "↘"),
+            ("L17", "U", "⇟"),
+            ("L18", "I", "⇞"),
+            ("L23", "J", "↓"),
+            ("L24", "K", "↑"),
+        ):
+            with self.subTest(key=key_id):
+                self.assertEqual(reports[key_id]["legends"]["base"]["text"], base)
+                self.assertEqual(reports[key_id]["legends"]["mod"]["text"], mod)
+
     def test_actual_dvo_legends(self):
         caps, test_caps, reports, _, warnings = self.result
         keys = {k["id"]: k for k in reports}
@@ -1323,6 +1337,19 @@ class ExampleConfigurationTests(GeometryDataTests):
                     or abs(a[5] - b[5]) >= g["bottom_width_1u"]
                 )
 
+    def test_manifest_plate_bounds_match_each_cap_footprint(self):
+        geometry = self.settings["geometry"]
+        caps = {cap[0]: cap for cap in self.result[0]}
+        for report in self.result[2]:
+            with self.subTest(key=report["id"]):
+                cap = caps[report["id"]]
+                x0, y0, x1, y1 = report["plate_bounds_mm"]
+                width = geometry["bottom_width_1u"] + (cap[1] - 1) * geometry["pitch"]
+                self.assertAlmostEqual(x1 - x0, width)
+                self.assertAlmostEqual(y1 - y0, geometry["bottom_width_1u"])
+                self.assertAlmostEqual((x0 + x1) / 2, cap[4])
+                self.assertAlmostEqual((y0 + y1) / 2, cap[5])
+
 
 class ExportFailureTests(unittest.TestCase):
     def test_second_material_failure_keeps_previous_export_pair(self):
@@ -1397,15 +1424,26 @@ class MeshTests(unittest.TestCase):
             with self.subTest(path=path.name), zipfile.ZipFile(path) as archive:
                 model = ET.fromstring(archive.read("3D/3dmodel.model"))
                 ns = {"m": export.CORE}
-                self.assertEqual(len(model.findall("m:resources/m:object", ns)), 3)
-                self.assertEqual(
-                    len(
-                        model.findall(
-                            "m:resources/m:object/m:components/m:component", ns
+                objects = {
+                    obj.get("id"): obj
+                    for obj in model.findall("m:resources/m:object", ns)
+                }
+                items = model.findall("m:build/m:item", ns)
+                self.assertTrue(items)
+                for item in items:
+                    assembly = objects[item.get("objectid")]
+                    parts = assembly.findall("m:components/m:component", ns)
+                    self.assertIn(len(parts), (1, 2))
+                    roles = []
+                    for part in parts:
+                        mesh = objects[part.get("objectid")]
+                        self.assertTrue(
+                            mesh.findall("m:mesh/m:triangles/m:triangle", ns)
                         )
-                    ),
-                    2,
-                )
+                        roles.append(mesh.get("pindex"))
+                    self.assertIn("0", roles)
+                    self.assertEqual(len(roles), len(set(roles)))
+                    self.assertTrue(set(roles) <= {"0", "1"})
 
 
 if __name__ == "__main__":

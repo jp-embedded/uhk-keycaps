@@ -3211,7 +3211,7 @@
                 {
                   "keyActionType": "keystroke",
                   "type": "basic",
-                  "scancode": 75,
+                  "scancode": 77,
                   "b": 255,
                   "g": 255,
                   "r": 255
@@ -3255,7 +3255,7 @@
                 {
                   "keyActionType": "keystroke",
                   "type": "basic",
-                  "scancode": 77,
+                  "scancode": 78,
                   "b": 255,
                   "g": 255,
                   "r": 255
@@ -3263,7 +3263,7 @@
                 {
                   "keyActionType": "keystroke",
                   "type": "basic",
-                  "scancode": 78,
+                  "scancode": 75,
                   "b": 255,
                   "g": 255,
                   "r": 255

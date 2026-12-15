@@ -22,7 +22,19 @@ After running `tup` (see [Building with Tup](#building-with-tup)):
 - [`../build-plate/keycaps/plate-resolved.3mf`](../build-plate/keycaps/plate-resolved.3mf): all caps with resolved mounts.
 - `keymap.scad` in either variant directory: open this in OpenSCAD, **not** `keycaps.scad` directly.
 
-The 3MF is a **standard geometry-only multipart file**, not a Bambu project with printer settings or AMS assignments. Its Bambu Studio import has not been tested here. If your slicer does not preserve the parts, import `test-body.stl` and `test-legends.stl` **together as parts of one object**, keeping their relative coordinates. Do not separately center or arrange them.
+The portable 3MF is a **standard geometry-only multipart file**, not a Bambu
+project with printer settings or AMS assignments. The sample and homing scenes
+keep their aligned black/legend parts in one assembly. **Full-plate 3MFs instead
+have one selectable object per key**, each containing its own body and optional
+legend part. Names include the stable physical ID and Base legend. Keep each
+key's parts grouped when selecting, deleting, or arranging caps in a slicer.
+The generated Bambu project preserves the per-key objects and material assignments.
+Actual slicer UI behavior still needs checking with your installed version.
+
+The paired STL files remain aggregate body/legend meshes. If your slicer does
+not preserve the sample 3MF's parts, import `test-body.stl` and
+`test-legends.stl` **together as parts of one object**, keeping their relative
+coordinates. Do not separately center or arrange them.
 
 ## Design and printing orientation
 
@@ -121,6 +133,11 @@ rates PETG Translucent **not compatible** with the 0.2 mm stainless nozzle; chec
 the current material/nozzle guidance before choosing it.
 
 At **0.10 mm per layer**, the 0.3 mm face inlay takes three layers, followed by one 0.1 mm backing layer. Check both in the slicer preview.
+
+For selective reprints, open the full-plate 3MF and disable printing or remove
+unwanted **whole key objects**. Do not split off their body/legend parts. Blank
+Space is a body-only object. The homing variant remains a faster route to a small
+trial when a full plate has not already been rendered.
 
 **Two-material layer count is not filament-change count.** Check the sliced material sequence, purge amounts, and total switches in Bambu Studio; slicer ordering determines the actual number.
 
@@ -316,6 +333,10 @@ The current character snapshot is **XKB `us(altgr-intl)`**, matching “English 
 Shift is derived only for printable Basic keyboard usages found in the bundled host snapshot. The converter adds the Shift modifier bit to a copy of the Base action and decodes that host-layout character; it does not look up a UHK Shift layer or alter any binding. This includes AltGr printables. An already-Shifted Base action stays at the same shifted level (the mask is ORed, not applied as another shift). Modifier-only actions, media/system HID actions, special keys, and Ctrl/Alt/Super chords do not get derived Shift labels; there is no `Shift+Enter` or `Shift+arrow` legend. The firmware source layers in `settings.json` remain Base, Mod, and Fn.
 
 The configured L13 dual-role key prints `ESC` in Base at upper-left and `CTRL` in Mod at lower-left. Its otherwise unused Mod legend position identifies the held secondary role, not a separate Mod-layer binding; its tap/secondary-role actions are unchanged. Keypad multiplication, if assigned, prints its native `*` legend without an override. Dead-key actions are explicitly labeled `DEAD` plus the accent when uppercase text is enabled.
+
+The example's Mod navigation cluster uses **P/Y = Home/End**, **U/I = Page
+Down/Page Up**, and **J/K = Down/Up**. Home/End follows left/right, while the page
+pair follows the same Down/Up order as Vim's J/K bindings.
 
 Standalone special keys use symbols: Backspace `⌫`, Return/keypad Enter `↵`,
 Tab `⇥`, left/right Shift `⇧`, and Space `␣`.

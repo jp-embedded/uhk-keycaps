@@ -23,6 +23,8 @@ The included example uses **Dvorak**, with four fixed legend corners:
   and larger centered homing grooves on **U/H**.
 - Aligned body/legend STLs, portable multipart 3MFs, SVG/HTML proofs, and optional
   Bambu Studio projects with white-first initial-layer ordering.
+- Full-plate 3MFs contain **one selectable object per key**, with black body and
+  white/translucent legends grouped as parts of that key.
 
 This is a community project, not an official UHK accessory. Printed prototypes
 have been fitted to a keyboard, as pictured; this is not a guarantee of fit on
@@ -107,6 +109,21 @@ Also included: aligned `*-body.stl` / `*-legends.stl`, `keymap.scad`,
 `manifest.json`, and SVG/HTML proofs. Open **`keymap.scad`**, not `keycaps.scad`,
 to inspect a generated model in OpenSCAD.
 
+### Reprint selected keys
+
+Open the full-plate **`plate-resolved.3mf`** (portable geometry) or
+**`plate-resolved-bambu.3mf`** (Bambu project). Each key is a separate named object,
+identified by physical ID and Base legend, for example **`L12 Y`**. Disable
+printing or delete the whole key objects you do not need, then slice the remaining
+objects. Keep each key's black body and white/translucent legend parts together;
+do not split them or arrange the parts independently. Blank keys have only a
+body part.
+
+The paired STL files still contain all bodies or all legends as aggregate meshes;
+use the **3MF** for per-key selection and material grouping. The small homing
+variant remains useful as a quick two-key build without first rendering a full
+plate, but is no longer needed just to select U/H from an already-built plate.
+
 ### Full plate and incremental updates
 
 ```sh
@@ -179,6 +196,14 @@ all UHK models or arbitrary operating-system keyboard layouts. Macros cannot
 always be interpreted as a printable legend; supply explicit overrides when
 needed. Host layout and keyboard layout are distinct: changing your bindings
 does not automatically change the XKB character snapshot.
+
+The example's compact Mod navigation cluster follows Vim's Down/Up order:
+
+| Keys, left to right | Mod actions |
+|---|---|
+| P / Y | Home / End |
+| U / I | Page Down / Page Up |
+| J / K | Down / Up |
 
 ## Tests and direct Python workflow
 
