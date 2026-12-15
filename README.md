@@ -211,6 +211,15 @@ should adopt the same bindings.
 The guiding idea is: **keep standard Dvorak for language, prioritize symbols for
 programming, and use one momentary Mod layer for everyday alternate actions.**
 
+[![Generated Dvorak example layout with Base upper-left, Shift upper-right, Mod lower-left, and Fn lower-right legends](docs/images/example-layout.svg)](docs/images/example-layout.svg)
+
+Generated from the checked-in `UserConfiguration.example.json`, using the actual
+printable legend outlines. **Open the image for a larger, zoomable view.** Each
+key shows **Base / Shift** across the top and **Mod / Fn** across the bottom;
+duplicate legends are omitted. Space is intentionally blank, and the dark marks
+on U/H indicate the homing grooves. This is the readable typing-face view, not
+the mirrored print-side view. Refresh the illustration when updating the example.
+
 ### Standard Dvorak letters, familiar editor commands
 
 The A–Z positions are standard US Dvorak. Most punctuation also keeps its usual
